@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://landing-formadorcad.pages.dev/sitemap.xml

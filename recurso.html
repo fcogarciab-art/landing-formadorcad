@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>Recurso | FormadorCAD</title>
+  <meta name="description" content="Recurso gratuito de FormadorCAD.">
+  <style>
+    :root{
+      --navy:#0b1f36;--navy2:#102b49;--navy3:#071524;--yellow:#ffd22e;
+      --paper:#f5f7fa;--ink:#142131;--muted:#657386;--line:#dbe3eb;
+      --softblue:#eaf1f7;--max:980px;--radius:18px;
+      --shadow:0 20px 60px rgba(11,31,54,.10);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:var(--max);margin:auto;padding:0 28px}
+    .top,.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900}.brand span{color:var(--yellow)}
+    .back{border:1px solid #ffffff44;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:900}
+    .hero{padding:68px 0 74px}
+    .kicker{color:var(--yellow);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1;margin:13px 0 20px;letter-spacing:-.045em;max-width:850px}
+    .lead{font-size:19px;color:#d9e4ef;max-width:800px;margin:0}
+    main{padding:54px 0 80px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+    .pill{background:var(--softblue);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;color:#315b7d}
+    h2{font-size:30px;margin:0 0 12px;letter-spacing:-.03em}
+    .description{font-size:17px;color:var(--muted);max-width:820px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:7px;font-size:13px;font-weight:900}
+    .primary{background:var(--yellow);color:#102238}
+    .secondary{background:var(--navy);color:#fff}
+    .return{
+      position:fixed;right:22px;bottom:22px;z-index:10;
+      background:var(--navy);color:#fff;border-radius:999px;
+      padding:12px 16px;font-size:12px;font-weight:900;box-shadow:0 8px 30px #0003
+    }
+    .notfound{padding:70px 0;text-align:center}.notfound h1{color:var(--ink);margin-left:auto;margin-right:auto}
+    .notfound p{color:var(--muted)}
+    footer{background:var(--navy3);color:#aebdcb;padding:30px 0;font-size:13px}
+    @media(max-width:620px){
+      .wrap{padding:0 18px}.hero{padding:52px 0 58px}.card{padding:22px}.btn{width:100%}.return{right:14px;bottom:14px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand home-link" href="/">FRANCISCO <span>GARCÍA BAYARRI</span></a>
+    <a class="back home-link" href="/">← VOLVER AL INICIO</a>
+  </div>
+</header>
+
+<div id="resourceView" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker" id="categoryLabel">Recurso gratuito</div>
+      <h1 id="resourceTitle"></h1>
+      <p class="lead" id="resourceDescription"></p>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <article class="card">
+        <div class="meta" id="resourceMeta"></div>
+        <h2>Sobre este recurso</h2>
+        <p class="description" id="resourceBody"></p>
+        <div class="actions" id="resourceActions"></div>
+      </article>
+    </div>
+  </main>
+</div>
+
+<section id="notFound" class="notfound" hidden>
+  <div class="wrap">
+    <div class="kicker">FormadorCAD</div>
+    <h1>Recurso no encontrado</h1>
+    <p>El recurso solicitado no existe o ya no está disponible.</p>
+    <a class="btn primary home-link" href="/">VOLVER AL INICIO</a>
+  </div>
+</section>
+
+<a class="return home-link" href="/">← INICIO</a>
+
+<footer>
+  <div class="wrap">Francisco García Bayarri · Recursos gratuitos FormadorCAD</div>
+</footer>
+
+<script src="recursos/recursos.js"></script>
+<script>
+(function(){
+  const home = location.protocol === "file:" ? "VISTA_PREVIA_LOCAL.html" : "/";
+  document.querySelectorAll(".home-link").forEach(a => a.href = home);
+
+  const id = new URLSearchParams(location.search).get("id");
+  const recursos = Array.isArray(window.FORMADORCAD_RECURSOS) ? window.FORMADORCAD_RECURSOS : [];
+  const r = recursos.find(x => x.id === id && (x.activo ?? true) !== false);
+
+  if(!r){
+    document.getElementById("notFound").hidden = false;
+    document.title = "Recurso no encontrado | FormadorCAD";
+    return;
+  }
+
+  const categoryNames = {
+    "ejercicios":"Ejercicios para practicar",
+    "ilogic":"Reglas iLogic",
+    "autolisp":"Rutinas AutoLISP",
+    "fusion-addins":"Add-ins para Fusion"
+  };
+
+  document.getElementById("categoryLabel").textContent = categoryNames[r.tipo] || "Recurso gratuito";
+  document.getElementById("resourceTitle").textContent = r.titulo || "Recurso";
+  document.getElementById("resourceDescription").textContent = r.descripcion || "";
+  document.getElementById("resourceBody").textContent = r.descripcion || "";
+
+  const meta = [r.producto, r.compatibilidad, r.version ? "Versión " + r.version : "", r.fecha]
+    .filter(Boolean)
+    .map(v => `<span class="pill">${String(v).replaceAll("<","&lt;").replaceAll(">","&gt;")}</span>`)
+    .join("");
+  document.getElementById("resourceMeta").innerHTML = meta;
+
+  const actions = [];
+  if(r.archivo) actions.push(`<a class="btn primary" href="${r.archivo}" download>DESCARGAR RECURSO ↓</a>`);
+  if(r.video) actions.push(`<a class="btn secondary" href="${r.video}" target="_blank" rel="noopener noreferrer">VER VÍDEO ↗</a>`);
+  document.getElementById("resourceActions").innerHTML = actions.join("");
+
+  document.title = (r.titulo || "Recurso") + " | FormadorCAD";
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if(metaDescription && r.descripcion) metaDescription.setAttribute("content", r.descripcion);
+
+  document.getElementById("resourceView").hidden = false;
+})();
+</script>
+
+</body>
+</html>
