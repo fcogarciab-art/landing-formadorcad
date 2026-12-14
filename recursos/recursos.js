@@ -1,4 +1,4 @@
 // FORMADORCAD · Catálogo de recursos
-// Generado por gestor-recursos.html
+// Publicado automáticamente desde gestor-recursos.html
 
 window.FORMADORCAD_RECURSOS = [];
