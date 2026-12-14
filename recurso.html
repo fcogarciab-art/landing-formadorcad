@@ -27,11 +27,16 @@
     .lead{font-size:19px;color:#d9e4ef;max-width:800px;margin:0}
     main{padding:54px 0 80px}
     .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
+    .resource-layout{display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:30px;align-items:start}
+    .resource-layout.no-thumb{grid-template-columns:1fr}
+    .resource-thumb{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--softblue)}
+    .resource-thumb img{width:100%;height:100%;object-fit:cover;display:block}
     .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
     .pill{background:var(--softblue);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;color:#315b7d}
     h2{font-size:30px;margin:0 0 12px;letter-spacing:-.03em}
     .description{font-size:17px;color:var(--muted);max-width:820px}
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    @media(max-width:760px){.resource-layout{grid-template-columns:1fr}}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:7px;font-size:13px;font-weight:900}
     .primary{background:var(--yellow);color:#102238}
     .secondary{background:var(--navy);color:#fff}
@@ -69,10 +74,17 @@
   <main>
     <div class="wrap">
       <article class="card">
-        <div class="meta" id="resourceMeta"></div>
-        <h2>Sobre este recurso</h2>
-        <p class="description" id="resourceBody"></p>
-        <div class="actions" id="resourceActions"></div>
+        <div class="resource-layout" id="resourceLayout">
+          <div class="resource-thumb" id="resourceThumbWrap" hidden>
+            <img id="resourceThumb" alt="">
+          </div>
+          <div>
+            <div class="meta" id="resourceMeta"></div>
+            <h2>Sobre este recurso</h2>
+            <p class="description" id="resourceBody"></p>
+            <div class="actions" id="resourceActions"></div>
+          </div>
+        </div>
       </article>
     </div>
   </main>
@@ -121,6 +133,17 @@
   document.getElementById("resourceDescription").textContent = r.descripcion || "";
   document.getElementById("resourceBody").textContent = r.descripcion || "";
 
+  const layout = document.getElementById("resourceLayout");
+  const thumbWrap = document.getElementById("resourceThumbWrap");
+  const thumb = document.getElementById("resourceThumb");
+  if(r.imagen){
+    thumb.src = r.imagen;
+    thumb.alt = "Miniatura de " + (r.titulo || "recurso");
+    thumbWrap.hidden = false;
+  } else {
+    layout.classList.add("no-thumb");
+  }
+
   const meta = [r.producto, r.compatibilidad, r.version ? "Versión " + r.version : "", r.fecha]
     .filter(Boolean)
     .map(v => `<span class="pill">${String(v).replaceAll("<","&lt;").replaceAll(">","&gt;")}</span>`)
@@ -128,7 +151,7 @@
   document.getElementById("resourceMeta").innerHTML = meta;
 
   const actions = [];
-  if(r.archivo) actions.push(`<a class="btn primary" href="${r.archivo}" download>DESCARGAR RECURSO ↓</a>`);
+  if(r.archivo) actions.push(`<a class="btn primary" href="${r.archivo}" target="_blank" rel="noopener noreferrer">DESCARGAR RECURSO ↓</a>`);
   if(r.video) actions.push(`<a class="btn secondary" href="${r.video}" target="_blank" rel="noopener noreferrer">VER VÍDEO ↗</a>`);
   document.getElementById("resourceActions").innerHTML = actions.join("");
 
