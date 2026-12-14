@@ -4,7 +4,7 @@
 window.FORMADORCAD_RECURSOS = [
   {
     "id": "recurso-de-prueba",
-    "activo": true,
+    "activo": false,
     "tipo": "ejercicios",
     "producto": "Autodesk Inventor",
     "titulo": "Recurso de prueba",
