@@ -610,13 +610,18 @@
     .resource-group-head h3{font-size:30px;line-height:1.05;margin:14px 0 8px;letter-spacing:-.03em}
     .resource-group-head p{margin:0;color:var(--muted);max-width:760px}
     .resource-list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-    .resource-item{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+    .resource-item{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:20px;align-items:start}
+    .resource-item.no-thumb{grid-template-columns:1fr}
+    .resource-thumb{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--softblue)}
+    .resource-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .resource-item-content{min-width:0}
     .resource-item h4{margin:10px 0 8px;font-size:20px}
     .resource-item p{margin:0 0 12px;color:var(--muted)}
     .resource-meta{font-size:12px;color:#6b7785;margin-bottom:12px}
     .resource-actions{display:flex;gap:10px;flex-wrap:wrap}
     .resource-actions a{font-size:12px;font-weight:900;color:#1b5c93}
     .resource-empty{color:var(--muted);font-size:14px;padding:14px 0}
+    @media(max-width:620px){.resource-item{grid-template-columns:1fr}.resource-thumb{max-width:none}}
 
     .faq{
       max-width:900px;
@@ -1156,14 +1161,23 @@
         r.fecha
       ].filter(Boolean).map(esc).join(" · ");
 
+      const urlRecurso = "recurso.html?id=" + encodeURIComponent(r.id);
+      const thumb = r.imagen ? `
+        <a class="resource-thumb" href="${urlRecurso}">
+          <img src="${esc(r.imagen)}" alt="Miniatura de ${esc(r.titulo || "recurso")}" loading="lazy">
+        </a>` : "";
+
       return `
-        <article class="resource-item">
-          <span class="resource-tag">${esc(r.producto || "Recurso")}</span>
-          <h4>${esc(r.titulo || "Recurso sin título")}</h4>
-          <p>${esc(r.descripcion || "")}</p>
-          <div class="resource-meta">${meta}</div>
-          <div class="resource-actions">
-            <a href="recurso.html?id=${encodeURIComponent(r.id)}">VER RECURSO →</a>
+        <article class="resource-item ${r.imagen ? "" : "no-thumb"}">
+          ${thumb}
+          <div class="resource-item-content">
+            <span class="resource-tag">${esc(r.producto || "Recurso")}</span>
+            <h4>${esc(r.titulo || "Recurso sin título")}</h4>
+            <p>${esc(r.descripcion || "")}</p>
+            <div class="resource-meta">${meta}</div>
+            <div class="resource-actions">
+              <a href="${urlRecurso}">VER RECURSO →</a>
+            </div>
           </div>
         </article>`;
     }).join("");
