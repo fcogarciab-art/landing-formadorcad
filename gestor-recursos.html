@@ -745,13 +745,15 @@
     }
 
     if(catalog.length === 0){
-      setPublishStatus('No se puede publicar: el catálogo está vacío. Añade al menos un recurso primero.', 'error');
-      return;
-    }
-
-    if(!confirm('¿Publicar ahora este catálogo en GitHub?')){
-      setPublishStatus('Publicación cancelada.');
-      return;
+      if(!confirm('El catálogo quedará completamente vacío y todos los recursos desaparecerán de la web. ¿Quieres continuar?')){
+        setPublishStatus('Publicación cancelada.');
+        return;
+      }
+    } else {
+      if(!confirm('¿Publicar ahora este catálogo en GitHub?')){
+        setPublishStatus('Publicación cancelada.');
+        return;
+      }
     }
 
     const button = $('publishBtn');
