@@ -5,7 +5,7 @@ window.FORMADORCAD_RECURSOS = [
   {
     "id": "svgexport-exportador-vectorial-de-autocad-a-svg",
     "activo": true,
-    "tipo": "ilogic",
+    "tipo": "autolisp",
     "producto": "AutoCAD",
     "titulo": "SVGEXPORT – Exportador vectorial de AutoCAD a SVG",
     "descripcion": "Rutina AutoLISP que exporta dibujos de AutoCAD a SVG manteniendo todo como vectores: cotas, sombreados (sólidos, de patrón y degradados), bloques, textos, tipos de línea, grosores y colores. Cada capa de AutoCAD se convierte en una capa de Inkscape, y el SVG sale a escala real en milímetros, listo para web, Inkscape, Illustrator o documentación técnica.",
