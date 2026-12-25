@@ -80,13 +80,45 @@
       h1{font-size:31px}.panel{padding:19px}
       .resource{grid-template-columns:1fr}
     }
-  </style>
+  
+/* FormadorCAD · tema negro/lima */
+
+/* Identidad visual compartida · logotipo original, no reinterpretado. */
+:root{--navy:#070807;--navy2:#191C1A;--navy3:#070807;--yellow:#C8FF00;--yellow2:#E1FF73;--paper:#F6F7F2;--ink:#101210;--muted:#656B67;--line:#D9DDD8;--softblue:#EEF4D8;--soft:#EEF4D8;--radius:7px;--shadow:0 14px 36px rgba(0,0,0,.08)}
+body{font-family:"Segoe UI",Arial,sans-serif}
+h1,h2,h3,h4,.brand,.navlinks,.btn,.eyebrow,.kicker,button,label,.resource-tag,.pill,summary{font-family:"Bahnschrift","Segoe UI",Arial,sans-serif}
+.brand-logo{display:block;width:178px;max-width:100%;height:auto;object-fit:contain}
+.brand-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.brand{flex-shrink:0;display:block}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%}
+.footer-brand .brand-logo{width:156px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #536A00;outline-offset:4px}
+.hero a:focus-visible,.dark a:focus-visible,.top a:focus-visible{outline-color:var(--yellow)}
+
+.top{background:linear-gradient(118deg,#070807,#191C1A)}
+.top .brand-logo{width:178px;margin-bottom:16px}
+.top p{color:#D8DDD9}
+.panel,.drive-panel,.resource,.empty,.notice{border-radius:7px;box-shadow:none}
+.drive-panel{background:#F6F7F2}
+input,select,textarea,button,.preview,.resource-thumb,.badge,code{border-radius:4px}
+input,select,textarea{border-color:#BFC6BF}
+input:focus,select:focus,textarea:focus{outline:2px solid #799900;border-color:#536A00}
+.primary{background:#C8FF00;color:#070807}
+.secondary{background:#070807;color:#fff}
+.ghost{color:#070807}
+.notice{background:#EEF4D8;border-left-color:#C8FF00}
+.desc{color:#414841}
+code{background:#EEF4D8}
+
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <img class="brand-logo" src="assets/logo-formadorcad.webp" alt="FormadorCAD" width="2048" height="682">
     <div class="eyebrow">FormadorCAD · Administración local</div>
     <h1>Gestor de recursos</h1>
+    <p><a href="index.html">Volver a la web</a> · <a href="gestor-ftools.html">Gestor FTools</a> · <a href="gestor-servicios.html">Gestor de servicios y tarifas</a></p>
     <p>La web y el catálogo permanecen en GitHub. Este gestor carga siempre el catálogo publicado actualmente. Las miniaturas y los archivos descargables pueden estar en Google Drive, Dropbox, OneDrive, tu servidor o cualquier URL pública.</p>
   </div>
 </header>
@@ -230,7 +262,7 @@
   </div>
 </main>
 
-<script src="https://landing-formadorcad.pages.dev/recursos/recursos.js"></script>
+<script src="recursos/recursos.js"></script><script src="assets/admin-local.js"></script>
 <script>
 (() => {
   const categoryNames = {
@@ -240,11 +272,11 @@
     'fusion-addins': 'Add-ins para Fusion'
   };
 
-  const PUBLISH_ENDPOINT = 'https://landing-formadorcad.pages.dev/api/publicar-recursos';
+  const PUBLISH_ENDPOINT = '/api/publicar-recursos';
   const GOOGLE_CLIENT_ID_KEY = 'FORMADORCAD_GOOGLE_CLIENT_ID';
   const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
-  const DRAFT_KEY = 'FORMADORCAD_RECURSOS_DRAFT_V1';
+  const DRAFT_KEY = 'FORMADORCAD_RECURSOS_DRAFT_V2';
 
   let googleTokenClient = null;
   let googleAccessToken = '';
@@ -259,7 +291,7 @@
   let draftCatalog = null;
   try{
     const savedDraft = localStorage.getItem(DRAFT_KEY);
-    if(savedDraft) draftCatalog = JSON.parse(savedDraft);
+    if(savedDraft){const draft=JSON.parse(savedDraft);if(draft.base===JSON.stringify(sourceCatalog)&&Array.isArray(draft.data))draftCatalog=draft.data;}
   }catch(_){}
 
   let catalog = Array.isArray(draftCatalog)
@@ -302,7 +334,7 @@
   }
 
   function connectGoogleDrive(){
-    if(location.protocol !== 'https:'){
+    if(!window.FCADAdmin.prod){
       setDriveStatus('Google Drive requiere abrir este gestor desde la web HTTPS de FormadorCAD.', 'error');
       return;
     }
@@ -517,7 +549,7 @@
 
   function saveDraft(){
     try{
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(catalog));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({base:JSON.stringify(sourceCatalog),data:catalog}));
     }catch(_){}
   }
 
@@ -714,16 +746,17 @@
     setPublishStatus('Comprobando conexión con la API de FormadorCAD…');
 
     try{
+      if(!window.FCADAdmin.prod&&!window.FCADAdmin.stage)throw new Error('Solo disponible en producción o pruebas.');
+      const key=$('publishKey').value.trim();if(!key)throw new Error('Introduce la clave de publicación.');
       const response = await fetch(PUBLISH_ENDPOINT, {
-        method: 'OPTIONS',
-        cache: 'no-store'
+        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({accion:'comprobar'})
       });
 
       if(!response.ok && response.status !== 204){
         throw new Error('HTTP ' + response.status);
       }
 
-      setPublishStatus('API accesible. La conexión con Cloudflare funciona.', 'ok');
+      setPublishStatus('Autenticación y lectura del catálogo en GitHub correctas. No se ha escrito ningún dato.', 'ok');
     }catch(error){
       setPublishStatus(
         'No se puede acceder a la API. Si aún no has configurado los secretos en Cloudflare, PUBLICAR EN GITHUB todavía no funcionará. Detalle: ' +
@@ -737,6 +770,7 @@
   });
 
   $('publishBtn').addEventListener('click', async () => {
+    if(location.origin !== 'https://landing-formadorcad.pages.dev'){ setPublishStatus('Publicación bloqueada fuera de producción.', 'error'); return; }
     const key = $('publishKey').value.trim();
 
     if(!key){
@@ -771,7 +805,7 @@
           'Content-Type': 'application/json',
           'Authorization': 'Bearer ' + key
         },
-        body: JSON.stringify({ catalog })
+        body: JSON.stringify({ catalog, base:sourceCatalog })
       });
 
       let data = {};
@@ -850,8 +884,14 @@
   if(savedGoogleClientId) $('googleClientId').value = savedGoogleClientId;
 
   render();
+  if(!window.FCADAdmin.prod){
+    for(const id of ['publishKey','publishBtn','checkApiBtn','connectDriveBtn','uploadImageBtn','uploadFileBtn','saveGoogleClientBtn','googleClientId'])$(id).disabled=true;
+    if(window.FCADAdmin.stage){$('publishKey').disabled=false;$('checkApiBtn').disabled=false;}
+    const notice=document.querySelector('.notice');if(notice)notice.textContent='Modo local: no se publicará ni se conectará Google Drive. Añade y edita los recursos antes de previsualizar.';
+  }
+  window.FCADAdmin.setup({kind:'recursos',read:()=>catalog,serialize,validate:()=>Array.isArray(catalog),status:msg=>setPublishStatus(msg),container:document.getElementById('resources').parentElement});
 
-  if(location.protocol !== 'https:'){
+  if(!window.FCADAdmin.prod){
     setDriveStatus('Para usar Google Drive abre el gestor publicado en FormadorCAD mediante HTTPS.', 'error');
   } else if(savedGoogleClientId){
     setDriveStatus('Client ID cargado. Pulsa CONECTAR GOOGLE DRIVE.');
@@ -864,6 +904,6 @@
   }
 })();
 </script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>if(window.FCADAdmin.prod){const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;document.head.append(s)}</script>
 </body>
 </html>

@@ -1,3 +1,6 @@
 /gestor-recursos.html
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cache-Control: no-store
+
+/*
+  X-Robots-Tag: noindex, nofollow

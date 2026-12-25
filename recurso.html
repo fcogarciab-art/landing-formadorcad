@@ -51,13 +51,40 @@
     @media(max-width:620px){
       .wrap{padding:0 18px}.hero{padding:52px 0 58px}.card{padding:22px}.btn{width:100%}.return{right:14px;bottom:14px}
     }
-  </style>
+  
+/* FormadorCAD · tema negro/lima */
+
+/* Identidad visual compartida · logotipo original, no reinterpretado. */
+:root{--navy:#070807;--navy2:#191C1A;--navy3:#070807;--yellow:#C8FF00;--yellow2:#E1FF73;--paper:#F6F7F2;--ink:#101210;--muted:#656B67;--line:#D9DDD8;--softblue:#EEF4D8;--soft:#EEF4D8;--radius:7px;--shadow:0 14px 36px rgba(0,0,0,.08)}
+body{font-family:"Segoe UI",Arial,sans-serif}
+h1,h2,h3,h4,.brand,.navlinks,.btn,.eyebrow,.kicker,button,label,.resource-tag,.pill,summary{font-family:"Bahnschrift","Segoe UI",Arial,sans-serif}
+.brand-logo{display:block;width:178px;max-width:100%;height:auto;object-fit:contain}
+.brand-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.brand{flex-shrink:0;display:block}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%}
+.footer-brand .brand-logo{width:156px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #536A00;outline-offset:4px}
+.hero a:focus-visible,.dark a:focus-visible,.top a:focus-visible{outline-color:var(--yellow)}
+
+.top,.hero{background:linear-gradient(118deg,#070807,#191C1A)}
+.lead{color:#D8DDD9}
+.back,.btn,.return,.pill,.resource-thumb,.card{border-radius:4px}
+.back{border-color:#C8FF00;color:#C8FF00}
+.back:hover{background:#C8FF00;color:#070807}
+.primary{background:#C8FF00;color:#070807}
+.secondary,.return{background:#070807;color:#fff}
+.pill{background:#EEF4D8;color:#465414}
+.notfound .kicker{color:#536A00}
+footer{color:#ADB4AE}
+@media(max-width:480px){.nav{gap:12px}.brand-logo{width:142px}.back{font-size:10px;padding:8px;white-space:nowrap}}
+
+</style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand home-link" href="/">FRANCISCO <span>GARCÍA BAYARRI</span></a>
+    <a class="brand home-link" href="/"><img class="brand-logo" src="assets/logo-formadorcad.webp" alt="FormadorCAD" width="2048" height="682"><span class="brand-name">FRANCISCO <span>GARCÍA BAYARRI</span></span></a>
     <a class="back home-link" href="/">← VOLVER AL INICIO</a>
   </div>
 </header>
@@ -102,13 +129,14 @@
 <a class="return home-link" href="/">← INICIO</a>
 
 <footer>
-  <div class="wrap">Francisco García Bayarri · Recursos gratuitos FormadorCAD</div>
+  <div class="wrap"><span class="footer-brand"><img class="brand-logo" src="assets/logo-formadorcad.webp" alt="FormadorCAD" width="2048" height="682"><span>Francisco García Bayarri · Recursos gratuitos FormadorCAD</span></span></div>
 </footer>
 
-<script src="recursos/recursos.js"></script>
+<script src="recursos/recursos.js"></script><script src="assets/preview-local.js"></script>
 <script>
+window.FCADPreview.ready.then(()=>{
 (function(){
-  const home = location.protocol === "file:" ? "VISTA_PREVIA_LOCAL.html" : "/";
+  const home = window.FCADPreview.kind ? window.FCADPreview.home("recursos") : location.protocol === "file:" ? "VISTA_PREVIA_LOCAL.html#recursos" : "/";
   document.querySelectorAll(".home-link").forEach(a => a.href = home);
 
   const id = new URLSearchParams(location.search).get("id");
@@ -150,10 +178,10 @@
     .join("");
   document.getElementById("resourceMeta").innerHTML = meta;
 
-  const actions = [];
-  if(r.archivo) actions.push(`<a class="btn primary" href="${r.archivo}" target="_blank" rel="noopener noreferrer">DESCARGAR RECURSO ↓</a>`);
-  if(r.video) actions.push(`<a class="btn secondary" href="${r.video}" target="_blank" rel="noopener noreferrer">VER VÍDEO ↗</a>`);
-  document.getElementById("resourceActions").innerHTML = actions.join("");
+  const actions=document.getElementById("resourceActions");
+  for(const [value,label,cls] of [[r.archivo,"DESCARGAR RECURSO ↓","btn primary"],[r.video,"VER VÍDEO ↗","btn secondary"]]){
+    try{const u=new URL(value);if(u.protocol!=="https:")continue;const a=document.createElement("a");a.href=u.href;a.className=cls;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;actions.append(a);}catch{}
+  }
 
   document.title = (r.titulo || "Recurso") + " | FormadorCAD";
   const metaDescription = document.querySelector('meta[name="description"]');
@@ -161,6 +189,7 @@
 
   document.getElementById("resourceView").hidden = false;
 })();
+});
 </script>
 
 </body>

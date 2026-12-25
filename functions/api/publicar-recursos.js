@@ -1,10 +1,10 @@
 const REPO = "fcogarciab-art/landing-formadorcad";
-const BRANCH = "main";
+const BRANCH = "formadorcad-pruebas";
 const FILE_PATH = "recursos/recursos.js";
 const GITHUB_API = "https://api.github.com";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://formadorcad-pruebas.landing-formadorcad.pages.dev",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
   "Access-Control-Max-Age": "86400"
@@ -127,11 +127,11 @@ export async function onRequest(context) {
     return json({ ok: false, error: "Solicitud JSON no válida." }, 400);
   }
 
+  if(request.headers.get("Origin") && request.headers.get("Origin") !== "https://formadorcad-pruebas.landing-formadorcad.pages.dev")return json({ok:false,error:"Origen no permitido."},403);
+  const check = body?.accion === "comprobar";
+  if(!check)return json({ok:false,error:"Entorno de pruebas: publicación desactivada."},403);
   const catalog = body?.catalog;
-  const validationError = validateCatalog(catalog);
-  if (validationError) {
-    return json({ ok: false, error: validationError }, 400);
-  }
+  if(!check){const validationError=validateCatalog(catalog);if(validationError)return json({ok:false,error:validationError},400);}
 
   const encodedPath = FILE_PATH.split("/").map(encodeURIComponent).join("/");
   const getPath = `/repos/${REPO}/contents/${encodedPath}?ref=${encodeURIComponent(BRANCH)}`;
@@ -141,44 +141,10 @@ export async function onRequest(context) {
     const detail = await currentResponse.text();
     return json({
       ok: false,
-      error: "No se pudo leer recursos.js en GitHub.",
-      detail: detail.slice(0, 500)
+      error: "No se pudo leer recursos.js en GitHub."
     }, 502);
   }
 
   const current = await currentResponse.json();
-  const content = buildCatalogFile(catalog);
-
-  const updateResponse = await githubRequest(
-    `/repos/${REPO}/contents/${encodedPath}`,
-    env.GITHUB_TOKEN,
-    {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: "Actualizar catálogo de recursos desde el gestor",
-        content: utf8ToBase64(content),
-        sha: current.sha,
-        branch: BRANCH
-      })
-    }
-  );
-
-  if (!updateResponse.ok) {
-    const detail = await updateResponse.text();
-    return json({
-      ok: false,
-      error: "GitHub rechazó la actualización.",
-      detail: detail.slice(0, 500)
-    }, 502);
-  }
-
-  const updated = await updateResponse.json();
-
-  return json({
-    ok: true,
-    message: "Catálogo publicado correctamente.",
-    commit: updated?.commit?.sha || null,
-    commitUrl: updated?.commit?.html_url || null
-  });
+  return json({ok:true,message:"Autenticación y lectura de GitHub correctas. Sin escritura.",sha:current.sha});
 }

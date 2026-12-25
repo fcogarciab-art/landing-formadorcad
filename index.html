@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="robots" content="noindex,nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -767,10 +768,334 @@
       .btn{width:100%}
       .stats{grid-template-columns:1fr}
     }
-  </style>
-</head>
+  
+/* FormadorCAD · tema negro/lima */
+/* =========================================================
+   FORMADORCAD · TEMA LOCAL NEGRO + LIMA
+   Capa visual: mantiene estructura, contenido y JS originales.
+   ========================================================= */
+:root{
+  --navy:#070807;
+  --navy2:#191C1A;
+  --navy3:#030403;
+  --yellow:#C8FF00;
+  --yellow2:#E1FF73;
+  --paper:#F6F7F2;
+  --white:#FFFFFF;
+  --ink:#101210;
+  --muted:#656B67;
+  --line:#D9DDD8;
+  --softblue:#EEF4D8;
+  --radius:8px;
+  --shadow:0 14px 36px rgba(0,0,0,.08);
+}
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:#fff;
+}
+h1,h2,h3,h4,.brand,.navlinks,.btn,.eyebrow,.kicker,.resource-tag,
+.service .num,.service .mini-link,.video-card h3,.stat strong,.badge strong,
+summary,.resource-actions a{
+  font-family:"Bahnschrift","Segoe UI",Arial,sans-serif;
+}
 
-<body>
+/* Cabecera y HERO */
+.topbar{
+  background:#020302;
+  color:#AEB5AF;
+  border-bottom:1px solid #1D201E;
+}
+.hero{
+  background:
+    linear-gradient(118deg,#050605 0%,#080908 58%,#121512 100%);
+  color:#fff;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:82px;
+  height:720px;
+  right:43%;
+  top:-145px;
+  background:var(--yellow);
+  transform:skewX(-19deg);
+  opacity:.96;
+  pointer-events:none;
+}
+.nav,.heroGrid{position:relative;z-index:2}
+.brand{font-weight:900;letter-spacing:-.02em}
+.brand span{color:var(--yellow)}
+.navlinks{font-weight:800;color:#F1F3F1}
+.navlinks a:hover{color:var(--yellow)}
+.nav-cta{
+  border:0;
+  background:var(--yellow);
+  color:#060706!important;
+  padding:9px 14px;
+  border-radius:4px;
+}
+.eyebrow{color:var(--yellow)}
+h1{font-weight:900;letter-spacing:-.045em}
+h1 em{color:var(--yellow)}
+.lead{color:#D8DDD9}
+.btn{border-radius:4px;font-weight:900}
+.btn-primary{background:var(--yellow);color:#050605}
+.btn-secondary{border:1px solid #E8ECE9;color:#fff;background:#090A09B8}
+.btn-secondary:hover{border-color:var(--yellow);color:var(--yellow)}
+.cred{color:#A9B0AA}
+.heroVisual{
+  background:#0F1210;
+  border:1px solid #2B302C;
+  border-radius:8px;
+  box-shadow:0 28px 70px rgba(0,0,0,.58);
+}
+.heroVisual img{border-radius:4px}
+
+/* Tipografía general */
+.section h2{font-weight:900;letter-spacing:-.045em}
+.kicker{color:#536A00;font-weight:900}
+.dark .kicker,#servicios .kicker{color:var(--yellow)}
+.soft{background:var(--paper)}
+.intro{color:var(--muted)}
+
+/* Problemas */
+.problem{
+  border-color:var(--line);
+  border-radius:7px;
+  box-shadow:none;
+}
+.problem .icon,.icon{
+  background:var(--yellow);
+  color:#060706;
+  border-radius:4px;
+}
+.problem strong{font-family:"Bahnschrift","Segoe UI",sans-serif;font-weight:850}
+
+/* Bloque método */
+.dark{background:#080908;color:#fff}
+.dark .intro{color:#B9C0BA}
+.flow-step{
+  background:#1A1D1A;
+  border:1px solid #303530;
+  border-radius:6px;
+  color:#fff;
+}
+.flow-step span{
+  background:var(--yellow);
+  color:#050605;
+  border-radius:4px;
+}
+.flow-step small{color:#B4BBB5}
+
+/* Servicios: sección técnica oscura */
+#servicios{
+  background:#090A09;
+  color:#fff;
+}
+#servicios .intro{color:#BFC5C0}
+.service-scope{
+  border-left-color:var(--yellow);
+  background:#151815;
+  color:#C2C8C3;
+  border-radius:0 5px 5px 0;
+}
+.service-scope strong{color:#fff}
+.service{
+  background:#1A1D1A;
+  color:#fff;
+  border:1px solid #303530;
+  border-radius:7px;
+  box-shadow:none;
+}
+.service .num,.service .mini-link{color:var(--yellow)}
+.service h3{color:#fff}
+.service p,.service ul{color:#BDC4BE}
+
+/* Casos */
+#casos{background:#050605}
+.case{
+  background:#191C19;
+  border-color:#303530;
+  border-radius:7px;
+}
+.case-visual{
+  background:
+    linear-gradient(135deg,rgba(200,255,0,.16),transparent 55%),
+    #111411;
+  color:rgba(200,255,0,.35);
+}
+.case-copy p{color:#B7BEB8}
+
+/* Sobre mí */
+.portrait{
+  border-radius:7px;
+  box-shadow:0 14px 34px rgba(0,0,0,.09);
+}
+.badge{
+  border-radius:5px;
+  box-shadow:none;
+}
+.about-text a strong{color:#607900}
+
+/* Contenido técnico */
+.video-card{
+  background:
+    linear-gradient(135deg,rgba(200,255,0,.12),transparent 58%),
+    #080A08;
+  border:1px solid #292E2A;
+  border-radius:7px;
+}
+.video-card:before{
+  background:var(--yellow);
+  color:#050605;
+  border-radius:4px;
+}
+.video-card p{color:#B8BFB9}
+.stat{
+  background:#191C19;
+  border:1px solid #303530;
+  color:#fff;
+  border-radius:6px;
+}
+.stat strong{color:var(--yellow)}
+.stat span{color:#C1C7C2}
+
+/* Recursos */
+#recursos{background:var(--paper)}
+.resource-group{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:7px;
+  box-shadow:none;
+}
+.resource-tag{
+  background:#080908;
+  color:var(--yellow);
+  border-radius:3px;
+}
+.resource-item{
+  border-radius:6px;
+  box-shadow:none;
+}
+.resource-thumb{border-radius:4px;background:#111411}
+.resource-meta{color:#4C5919}
+.resource-meta span{
+  background:#EEF4D8;
+  color:#465414;
+  border-radius:3px;
+}
+.resource-actions a{
+  border-radius:4px;
+  background:#080908;
+  color:#fff;
+}
+.resource-actions a:hover{background:#171A17;color:var(--yellow)}
+.resource-note{
+  border-left-color:var(--yellow);
+  background:#EEF4D8;
+  border-radius:0 5px 5px 0;
+  color:#475043;
+}
+
+/* FAQ */
+summary{font-weight:850}
+details{border-color:#D5DAD5}
+
+/* CTA */
+.cta{
+  background:var(--yellow);
+  color:#050605;
+  position:relative;
+  overflow:hidden;
+}
+.cta:before{
+  content:"";
+  position:absolute;
+  width:145px;
+  height:240px;
+  left:-55px;
+  top:-70px;
+  background:#050605;
+  transform:skewX(-20deg);
+}
+.cta-grid{position:relative;z-index:1}
+.cta .btn{background:#050605;color:#fff}
+.cta .btn:hover{color:var(--yellow)}
+.cta .btn.alt{background:transparent;border:2px solid #050605;color:#050605}
+
+/* Footer */
+.footer{
+  background:#030403;
+  color:#ADB4AE;
+  border-top:1px solid #1E211F;
+}
+
+/* Reducir redondeo sin cambiar distribución */
+.resource-card,.resource-empty,.stat,.problem,.case,.service,.badge,
+.resource-group,.resource-item,.video-card{border-radius:7px}
+
+@media(max-width:900px){
+  .hero:after{right:-55px;opacity:.25}
+}
+
+/* Identidad visual compartida · logotipo original, no reinterpretado. */
+:root{--navy:#070807;--navy2:#191C1A;--navy3:#070807;--yellow:#C8FF00;--yellow2:#E1FF73;--paper:#F6F7F2;--ink:#101210;--muted:#656B67;--line:#D9DDD8;--softblue:#EEF4D8;--soft:#EEF4D8;--radius:7px;--shadow:0 14px 36px rgba(0,0,0,.08)}
+body{font-family:"Segoe UI",Arial,sans-serif}
+h1,h2,h3,h4,.brand,.navlinks,.btn,.eyebrow,.kicker,button,label,.resource-tag,.pill,summary{font-family:"Bahnschrift","Segoe UI",Arial,sans-serif}
+.brand-logo{display:block;width:178px;max-width:100%;height:auto;object-fit:contain}
+.brand-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.brand{flex-shrink:0;display:block}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%}
+.footer-brand .brand-logo{width:156px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #536A00;outline-offset:4px}
+.hero a:focus-visible,.dark a:focus-visible,.top a:focus-visible{outline-color:var(--yellow)}
+
+.navlinks{gap:clamp(10px,1.7vw,24px)}
+.hero:after{right:0;width:60px;opacity:.72}
+.cta:before{left:0;width:12px;top:0;transform:none;height:100%}
+.cta .btn.alt:hover{background:#070807;color:#C8FF00}
+@media(max-width:900px){.hero:after{right:-55px;opacity:.25}}
+@media(max-width:620px){.brand-logo{width:170px}.hero:after{display:none}.cta:before{display:none}}
+
+
+/* FormadorCAD · retorno persistente al inicio */
+.back-to-top{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  right:max(18px,env(safe-area-inset-right));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:100;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:0 15px;
+  border:2px solid #C8FF00;
+  border-radius:4px;
+  background:#070807;
+  color:#C8FF00;
+  font:800 13px/1 "Bahnschrift","Segoe UI",Arial,sans-serif;
+  letter-spacing:.04em;
+  text-decoration:none;
+  box-shadow:0 4px 16px rgba(0,0,0,.24);
+}
+.back-to-top .back-arrow{font:800 21px/1 "Segoe UI",Arial,sans-serif}
+.back-to-top:hover{background:#C8FF00;color:#070807}
+.back-to-top:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px;box-shadow:0 0 0 5px #070807}
+@media(max-width:620px){
+  .back-to-top{right:12px;bottom:12px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));min-height:48px;padding:0 12px}
+  .footer{padding-bottom:94px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+<style>.service .service-price{color:#C8FF00;font-weight:800;font-size:1.2rem}</style><style>#ftools{background:#070807;color:white}#ftools .intro{color:#BDC4BE}.ft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.ft-grid img,.ft-detail img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101210}.ft-detail{max-width:850px;margin:40px auto;padding:24px;background:#191C1A;border:1px solid #444}.ft-detail a{color:#C8FF00}.ft-detail h1{color:#C8FF00}.ft-detail p{line-height:1.6}@media(max-width:700px){.ft-grid{grid-template-columns:1fr}}</style></head>
+
+<body id="inicio">
 
 <div class="topbar">
   <div class="wrap">
@@ -782,10 +1107,11 @@
 <header class="hero">
   <div class="wrap">
     <nav class="nav" aria-label="Navegación principal">
-      <a class="brand" href="/">FRANCISCO <span>GARCÍA BAYARRI</span></a>
+      <a class="brand" href="/"><img class="brand-logo" src="assets/logo-formadorcad.webp" alt="FormadorCAD" width="2048" height="682"><span class="brand-name">FRANCISCO <span>GARCÍA BAYARRI</span></span></a>
       <div class="navlinks">
         <a href="#problemas">PROBLEMAS</a>
         <a href="#servicios">SERVICIOS</a>
+        <a href="#ftools">FTOOLS</a>
         <a href="#casos">CASOS</a>
         <a href="#recursos">RECURSOS</a>
         <a href="#sobre-mi">SOBRE MÍ</a>
@@ -797,12 +1123,8 @@
     <div class="heroGrid">
       <div>
         <div class="eyebrow">Autodesk Inventor · AutoCAD · Fusion · iLogic · Automatización CAD</div>
-        <h1>Haz que Inventor <em>trabaje por ti.</em></h1>
-        <p class="lead">
-          Formación especializada, parametrización y automatización para profesionales
-          y oficinas técnicas que quieren modelar mejor, reducir tareas repetitivas
-          y construir modelos que sigan funcionando cuando cambian.
-        </p>
+        <h1>Soluciones CAD para <em>la industria.</em></h1>
+        <p class="lead">Digitalización, modelado 3D, automatización y formación especializada para mejorar la productividad de tu oficina técnica.</p>
 
         <div class="heroActions">
           <a class="btn btn-primary" href="#problemas">VER EN QUÉ PUEDO AYUDARTE</a>
@@ -890,10 +1212,9 @@
 <section class="section" id="servicios">
   <div class="wrap">
     <div class="kicker">Servicios</div>
-    <h2>Tres formas de trabajar conmigo.</h2>
+    <h2>Servicios CAD para tu oficina técnica.</h2>
     <p class="intro">
-      Desde aprender a tomar mejores decisiones en Inventor hasta construir procesos
-      más configurables y automatizados.
+      Soluciones adaptadas a tus necesidades. Tarifas orientativas. IVA no incluido. El presupuesto definitivo dependerá del alcance y la complejidad del trabajo.
     </p>
 
     <div class="service-scope">
@@ -901,52 +1222,11 @@
       Las consultas de soporte y las acciones formativas pueden realizarse <strong>online o in situ</strong>, en función de la ubicación geográfica y de las características del servicio.
     </div>
 
-    <div class="services">
-      <article class="service">
-        <div class="num">01 · FORMACIÓN</div>
-        <h3>Aprende Inventor sobre problemas reales.</h3>
-        <p>Formación para profesionales y empresas en territorio nacional, adaptada al nivel y a la forma real de trabajar. Modalidad online o in situ según ubicación.</p>
-        <ul>
-          <li>Modelado paramétrico</li>
-          <li>Documentación y plantillas</li>
-          <li>iLogic</li>
-          <li>Diseño configurable</li>
-          <li>Inventor + BIM</li>
-        </ul>
-        <a class="mini-link" href="#contacto">HABLAR SOBRE FORMACIÓN →</a>
-      </article>
-
-      <article class="service">
-        <div class="num">02 · AUTOMATIZACIÓN</div>
-        <h3>Reduce tareas repetitivas con iLogic.</h3>
-        <p>Reglas orientadas a controlar modelos, propiedades, componentes y documentación.</p>
-        <ul>
-          <li>Reglas de configuración</li>
-          <li>Propiedades automáticas</li>
-          <li>Selección y activación de componentes</li>
-          <li>Automatización de planos</li>
-          <li>Flujos repetitivos</li>
-        </ul>
-        <a class="mini-link" href="#contacto">CONTARME QUÉ QUIERES AUTOMATIZAR →</a>
-      </article>
-
-      <article class="service">
-        <div class="num">03 · DISEÑO CONFIGURABLE</div>
-        <h3>Construye modelos que se adapten.</h3>
-        <p>Parámetros, estados de modelo, iParts y estrategias pensadas para reutilizar sin rehacer.</p>
-        <ul>
-          <li>Modelos paramétricos</li>
-          <li>Familias y variantes</li>
-          <li>Estados de modelo</li>
-          <li>Plantillas reutilizables</li>
-          <li>Estandarización</li>
-        </ul>
-        <a class="mini-link" href="#contacto">REVISAR UN CASO →</a>
-      </article>
-    </div>
+    <div class="services" id="catalogo-servicios"><p>Consulta los servicios y solicita presupuesto.</p></div>
   </div>
 </section>
 
+<section class="section dark" id="ftools"><div class="wrap"><div class="kicker">FTools</div><h2>Herramientas desarrolladas por profesionales para profesionales.</h2><p class="intro">Soluciones propias para ampliar las capacidades del software CAD y optimizar los procesos de trabajo.</p><div class="ft-grid" id="catalogo-ftools"></div><p>Precios, cuando se indiquen, sin IVA.</p></div></section>
 <section class="section dark" id="casos">
   <div class="wrap">
     <div class="kicker">Ejemplos de aplicación</div>
@@ -1178,7 +1458,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <span>Francisco García Bayarri · Autodesk Inventor · Fusion 360 · iLogic</span>
+    <span class="footer-brand"><img class="brand-logo" src="assets/logo-formadorcad.webp" alt="FormadorCAD" width="2048" height="682"><span>Francisco García Bayarri · Autodesk Inventor · Fusion 360 · iLogic</span></span>
     <span>Formación · Parametrización · Automatización · BIM</span>
   </div>
 </footer>
@@ -1243,5 +1523,8 @@
 })();
 </script>
 
-</body>
+<a class="back-to-top" href="#inicio" aria-label="Volver al inicio" title="Volver al inicio"><span class="back-arrow" aria-hidden="true">↑</span><span>INICIO</span></a>
+<script src="servicios/catalogo.js"></script><script>
+(()=>{const root=document.getElementById('catalogo-servicios');const data=window.FORMADORCAD_SERVICIOS;if(!Array.isArray(data))return;root.replaceChildren();let n=0;const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};for(const s of data.filter(x=>x.activo)){const a=el('article','service');a.append(el('div','num',String(++n).padStart(2,'0')+' · SERVICIO'),el('h3','',s.titulo),el('p','',s.descripcion));const ul=el('ul');for(const d of s.detalles)ul.append(el('li','',d));a.append(ul);if(s.mostrarPrecio)a.append(el('p','service-price',(s.unidad==='proyecto'?'Desde ':'')+new Intl.NumberFormat('es-ES').format(s.precio)+' €/'+s.unidad+' (sin IVA)'));const link=el('a','mini-link','SOLICITAR PRESUPUESTO →');link.href='#contacto';a.append(link);root.append(a)}if(!n)root.append(el('p','','Consulta disponibilidad y presupuesto.'));})();</script>
+<script src="ftools/catalogo.js"></script><script src="ftools/render.js"></script></body>
 </html>
