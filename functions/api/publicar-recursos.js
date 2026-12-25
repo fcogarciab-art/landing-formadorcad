@@ -4,9 +4,9 @@ const FILE_PATH = "recursos/recursos.js";
 const GITHUB_API = "https://api.github.com";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://landing-formadorcad.pages.dev",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-FormadorCAD-Admin-Key",
   "Access-Control-Max-Age": "86400"
 };
 
@@ -15,6 +15,7 @@ function json(data, status = 200) {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
       ...corsHeaders
     }
   });
@@ -97,6 +98,7 @@ async function githubRequest(path, token, options = {}) {
 
 export async function onRequest(context) {
   const { request, env } = context;
+  if(new URL(request.url).origin !== "https://landing-formadorcad.pages.dev")return json({ok:false,error:"Publicación disponible únicamente en producción."},403);
 
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -114,7 +116,13 @@ export async function onRequest(context) {
   }
 
   const auth = request.headers.get("Authorization") || "";
-  const suppliedKey = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  const encodedKey = request.headers.get("X-FormadorCAD-Admin-Key");
+  let suppliedKey = "";
+  try {
+    suppliedKey = encodedKey !== null ? decodeURIComponent(encodedKey) : (/^Bearer /i.test(auth) ? auth.slice(7) : "");
+  } catch {
+    return json({ok:false,error:"Formato de credencial no válido."},401);
+  }
 
   if (!suppliedKey || suppliedKey !== env.RECURSOS_ADMIN_KEY) {
     return json({ ok: false, error: "Clave de publicación incorrecta." }, 401);
@@ -127,26 +135,31 @@ export async function onRequest(context) {
     return json({ ok: false, error: "Solicitud JSON no válida." }, 400);
   }
 
+  if(request.headers.get("Origin") && request.headers.get("Origin") !== "https://landing-formadorcad.pages.dev")return json({ok:false,error:"Origen no permitido."},403);
+  const check = body?.accion === "comprobar";
   const catalog = body?.catalog;
-  const validationError = validateCatalog(catalog);
-  if (validationError) {
-    return json({ ok: false, error: validationError }, 400);
-  }
+  if(!check){const validationError=validateCatalog(catalog);if(validationError)return json({ok:false,error:validationError},400);}
 
   const encodedPath = FILE_PATH.split("/").map(encodeURIComponent).join("/");
   const getPath = `/repos/${REPO}/contents/${encodedPath}?ref=${encodeURIComponent(BRANCH)}`;
 
   const currentResponse = await githubRequest(getPath, env.GITHUB_TOKEN);
   if (!currentResponse.ok) {
-    const detail = await currentResponse.text();
-    return json({
-      ok: false,
-      error: "No se pudo leer recursos.js en GitHub.",
-      detail: detail.slice(0, 500)
-    }, 502);
+    const status = currentResponse.status;
+    const hint = status === 401 ? "Token no válido o caducado." : status === 403 ? "Acceso denegado o límite de API." : status === 404 ? "Repositorio o catálogo no accesible con este token." : "Fallo de la API de GitHub.";
+    return json({ok:false,error:"GitHub respondió HTTP "+status+". "+hint},502);
   }
 
   const current = await currentResponse.json();
+  if(check)return json({ok:true,message:"Autenticación y lectura de GitHub correctas. Sin escritura.",sha:current.sha});
+  let existing;
+  try {
+    const raw = new TextDecoder().decode(Uint8Array.from(atob(current.content.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+    const assignment=raw.match(/window\.FORMADORCAD_RECURSOS\s*=\s*([\s\S]*);\s*$/);
+    if(!assignment)throw Error("Formato");
+    existing=JSON.parse(assignment[1]);
+  }catch{return json({ok:false,error:"No se pudo verificar el catálogo actual."},409);}
+  if(JSON.stringify(existing)!==JSON.stringify(body.base))return json({ok:false,error:"El catálogo cambió. Recarga el gestor antes de publicar."},409);
   const content = buildCatalogFile(catalog);
 
   const updateResponse = await githubRequest(
@@ -165,11 +178,10 @@ export async function onRequest(context) {
   );
 
   if (!updateResponse.ok) {
-    const detail = await updateResponse.text();
+    const status = updateResponse.status;
     return json({
       ok: false,
-      error: "GitHub rechazó la actualización.",
-      detail: detail.slice(0, 500)
+      error: "GitHub rechazó la actualización (HTTP "+status+"). Verifica los permisos de escritura del token."
     }, 502);
   }
 
