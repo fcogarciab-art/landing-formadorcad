@@ -63,5 +63,17 @@ window.FORMADORCAD_SERVICIOS = [
       "Inventor, AutoCAD y Fusion",
       "Modalidad online o in situ según ubicación"
     ]
+  },
+  {
+    "id": "servicio-1798240045355-kq81fs",
+    "titulo": "Nuevo servicio",
+    "descripcion": "Nuevo servicio",
+    "detalles": [
+      "Nuevo servicio"
+    ],
+    "precio": 0,
+    "unidad": "proyecto",
+    "activo": true,
+    "mostrarPrecio": true
   }
 ];
