@@ -753,7 +753,7 @@ code{background:#EEF4D8}
       });
 
       if(!response.ok && response.status !== 204){
-        throw new Error('HTTP ' + response.status);
+        const detail=await response.json().catch(()=>({})); throw new Error('HTTP ' + response.status+(detail.error?' · '+detail.error:''));
       }
 
       setPublishStatus('Autenticación y lectura del catálogo en GitHub correctas. No se ha escrito ningún dato.', 'ok');

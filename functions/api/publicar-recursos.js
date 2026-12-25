@@ -109,7 +109,7 @@ export async function onRequest(context) {
   if (!env.GITHUB_TOKEN || !env.RECURSOS_ADMIN_KEY) {
     return json({
       ok: false,
-      error: "El publicador todavía no tiene configurados los secretos de Cloudflare."
+      error: "Faltan uno o ambos secretos de Cloudflare en el entorno Preview: GITHUB_TOKEN y RECURSOS_ADMIN_KEY."
     }, 503);
   }
 
