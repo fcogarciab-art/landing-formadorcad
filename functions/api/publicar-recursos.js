@@ -146,11 +146,9 @@ export async function onRequest(context) {
 
   const currentResponse = await githubRequest(getPath, env.GITHUB_TOKEN);
   if (!currentResponse.ok) {
-    const detail = await currentResponse.text();
-    return json({
-      ok: false,
-      error: "No se pudo leer recursos.js en GitHub."
-    }, 502);
+    const status = currentResponse.status;
+    const hint = status === 401 ? "Token no válido o caducado." : status === 403 ? "Acceso denegado o límite de API." : status === 404 ? "Repositorio o catálogo no accesible con este token." : "Fallo de la API de GitHub.";
+    return json({ok:false,error:"GitHub respondió HTTP "+status+". "+hint},502);
   }
 
   const current = await currentResponse.json();
