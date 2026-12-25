@@ -749,7 +749,7 @@ code{background:#EEF4D8}
       if(!window.FCADAdmin.prod&&!window.FCADAdmin.stage)throw new Error('Solo disponible en producción o pruebas.');
       const key=$('publishKey').value.trim();if(!key)throw new Error('Introduce la clave de publicación.');
       const response = await fetch(PUBLISH_ENDPOINT, {
-        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({accion:'comprobar'})
+        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-FormadorCAD-Admin-Key':encodeURIComponent(key)},body:JSON.stringify({accion:'comprobar'})
       });
 
       if(!response.ok && response.status !== 204){
@@ -759,7 +759,7 @@ code{background:#EEF4D8}
       setPublishStatus('Autenticación y lectura del catálogo en GitHub correctas. No se ha escrito ningún dato.', 'ok');
     }catch(error){
       setPublishStatus(
-        'No se puede acceder a la API. Si aún no has configurado los secretos en Cloudflare, PUBLICAR EN GITHUB todavía no funcionará. Detalle: ' +
+        'Comprobación de conexión fallida. Detalle: ' +
         (error?.message || error),
         'error'
       );

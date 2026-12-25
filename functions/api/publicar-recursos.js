@@ -6,7 +6,7 @@ const GITHUB_API = "https://api.github.com";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://formadorcad-pruebas.landing-formadorcad.pages.dev",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-FormadorCAD-Admin-Key",
   "Access-Control-Max-Age": "86400"
 };
 
@@ -114,10 +114,18 @@ export async function onRequest(context) {
   }
 
   const auth = request.headers.get("Authorization") || "";
-  const suppliedKey = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-
-  if (!suppliedKey || suppliedKey !== env.RECURSOS_ADMIN_KEY) {
-    return json({ ok: false, error: "Clave de publicación incorrecta." }, 401);
+  const encodedKey = request.headers.get("X-FormadorCAD-Admin-Key");
+  let suppliedKey = "";
+  try {
+    suppliedKey = encodedKey !== null ? decodeURIComponent(encodedKey) : (/^Bearer /i.test(auth) ? auth.slice(7) : "");
+  } catch {
+    return json({ok:false,error:"Diagnóstico P2: formato de credencial no válido."},401);
+  }
+  if (!suppliedKey) {
+    return json({ok:false,error:"Diagnóstico P2: la credencial no llegó a la API."},401);
+  }
+  if (suppliedKey !== env.RECURSOS_ADMIN_KEY) {
+    return json({ok:false,error:"Diagnóstico P2: la credencial llegó, pero no coincide con el secreto Preview."},401);
   }
 
   let body;
